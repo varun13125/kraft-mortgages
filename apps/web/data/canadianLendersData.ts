@@ -22,6 +22,8 @@ export interface LenderRateProduct {
   cashback?: string;
   cashbackPercent?: number;
   notes?: string;
+  source?: string;
+  effectiveDate?: string | null;
 }
 
 export interface LenderGuidelineItem {
@@ -104,8 +106,10 @@ export interface LenderDetail {
   website: string;
   bdm: string;
   lastUpdated: string;
+  dataSource?: string;
   rates: LenderRateProduct[];
   guidelines?: LenderGuidelineItem[];
+  attachments?: LenderAttachmentItem[];
 }
 
 
