@@ -11,6 +11,7 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import { OG_DEFAULTS } from '@/lib/seo/og';
 import { ORG_ID } from '@/lib/seo/jsonld';
+import { isRedirectedOrDuplicateBlogSlug } from '@/lib/seo/sitemap';
 import { generateExcerpt, decodeHtmlEntities } from '@/lib/utils/blog-content';
 
 export const metadata: Metadata = {
@@ -119,7 +120,7 @@ export default async function BlogPage() {
   const fsPosts = await getRecentPosts(100);
   // getRecentPosts() does not filter by status, so drafts were listed publicly.
   const posts = (fsPosts || [])
-    .filter((p: any) => p && p.status !== 'draft')
+    .filter((p: any) => p && p.status !== 'draft' && !isRedirectedOrDuplicateBlogSlug(p.slug))
     .map(transformPost)
     .filter(Boolean); // Filter out null posts
   // Only the first two featured posts get the large cards; any further featured

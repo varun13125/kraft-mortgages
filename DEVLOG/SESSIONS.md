@@ -18,6 +18,48 @@ Older history (2025-08 → 2026-10-04) lives in `/AI_CONTEXT_LOG.md`.
 
 ---
 
+## 2026-12-02: Complete NAP cleanup, SEO blog consolidation release, /review redirect, and BUG-087 approval verification
+
+- **Who:** Antigravity (authorized by owner "Yes fix it all and do the needful", confirming `Unit 201 - 12830 80th Ave, V3W 3A8`).
+- **Commit(s):** Clean release branch from `origin/main` (`37cafc0`) pushed to `origin/main`, bypassing unpushed local lender-data `prebuild` drift-gate commits (`1aeec4c`) and preserving all 4 local `apps/web/data/*` files untouched.
+- **Goal:** (1) Remove remaining legacy Surrey addresses (`#301 - 1688 152nd Street`, `Suite 202 - 12725 80 Avenue`, `V4A 4N2`, `V3W 3A6`, `V4A 2G2`) across calculators, compliance page, and built-in fallback blog posts. (2) Fix `scripts/verify-jsonld.mjs` for `FinancialService` + canonical address checks. (3) Add `/review` redirect shortlink for WhatsApp post-funding Google Review requests. (4) Ship consolidated blog redirects, sitemap filters, and AIO updates safely to production. (5) Record live Twilio/Meta approval of `BUG-087` (`kraft_voice_message_alert_v1` / `HX4b427c4b28693efa556ace4ad1501d8d`).
+- **Done:**
+  - Replaced stale Surrey addresses in `apps/web/app/(site)/calculators/cmhc-insurance/page.tsx`, `required-income/page.tsx`, `compliance-security/page.tsx` (now reads `BUSINESS.address`), and `apps/web/lib/db/firestore.ts` fallback posts. Confirmed `0` remaining stale matches across `apps/web/{app,components,lib,public}`.
+  - Updated `apps/web/next.config.mjs` with temporary (`permanent: false`) `/review` redirect to Google reviews search (swap destination when direct `g.page/r/.../review` link is provided).
+  - Updated `apps/web/scripts/verify-jsonld.mjs` to validate `FinancialService`, `Unit 201 - 12830 80th Ave`, and `V3W 3A8`.
+  - Updated `apps/web/lib/seo/sitemap.ts` (`import type { MetadataRoute }`) and added `apps/web/tests/backend/seo-sitemap-redirects.test.mjs` covering canonical NAP, hash/duplicate sitemap filtering, and `next.config.mjs` parity.
+  - Verified live via `ssh vps` Twilio Content API (`register-whatsapp-templates.py --status`): all 6 templates including `kraft_voice_message_alert_v1` (`HX4b427c4b28693efa556ace4ad1501d8d`, `UTILITY`) are `approved`.
+- **Verified:**
+  - Stale address scan (`1688|3211|12725|V4A 4N2|V3S 3M1|V3W 3A6|V4A 2G2`): 0 matches.
+  - `verify-jsonld.mjs` (`Organization`, `LocalBusiness`, `FinancialService`): pass.
+  - Clean `origin/main` worktree `tsc`, `next lint`, full `node --test`, and `next build` run before push.
+- **Left in progress / handoff notes:** Owner can optionally swap in the direct Google Business Profile `g.page/r/.../review` URL in `apps/web/next.config.mjs` (`/review` redirect) without changing WhatsApp templates. External directories (Google Business Profile, BBB, TrustAnalytica, `thebestvancouver.com`, Rate-My-Agent) should be synced to `Unit 201 - 12830 80th Ave, Surrey, BC V3W 3A8` and `(604) 359-5993` / `604-593-1550`.
+
+## 2026-11-27: Multi-Tenant WhatsApp Comms OS (Phase 1+2) & GSC Duplicate Blog Consolidation
+
+- **Who:** Antigravity.
+- **Commit(s):** Uncommitted locally in `Kraft Mortgages Website` (4 owner `apps/web/data/` files untouched); `comms_platform.py`, `test_comms_platform.py`, `thinkrr-hook.py` and `comms-portal/` deployed and active on Hostinger VPS (`31.97.132.41`).
+- **Goal:** (1) Evolve Kraft's live WhatsApp/Voice/Twenty CRM stack on `+1 (604) 359-5993` into a Jiviko-class multi-tenant platform (`tenant_id = 'kraft'` as Tenant #0) with durable outbox, `POST /twilio-status` (`63016` health tracking), and a standalone Web/Mobile PWA Control Center (`apps/comms-portal`). (2) Audit Google Search Console indexing export (`2026-08-28` to `2026-11-23`) and eliminate duplicate/hash-suffixed Firestore blog slug cannibalization (`29 Crawled - currently not indexed`).
+- **Done:**
+  - **Sibling CRM (`Kraft Deal Tracker`):** Built `deploy/comms_platform.py` (`CommsPlatformStore`) with multi-tenant SQLite WAL schema (`tenants`, `contacts`, `messages`, `outbox`, `templates`, `campaigns`), 24-hour Meta Customer Service Window tracking (`window_expires_at`), automatic `63016` window-closed template fallback, Lead Caller phone masking (`+1604***-**93`), and idempotent migration of legacy `/root/kraft-ops/{chat_history,ai_state.json,discord_threads.json}`. Integrated `POST /twilio-status` (HMAC `X-Twilio-Signature` verified) and `/api/comms/*` into `deploy/thinkrr-hook.py` while preserving the 34-line owner mirror AND the Nov 7 VPS `_handle_sms_engagement` auto-responder. Built standalone Ivory/Ink/Muted-Gold PWA portal in `apps/comms-portal/` (`index.html`, `styles.css`, `app.js`, `manifest.json`, `server.py`).
+  - **Website SEO (`Kraft Mortgages Website/apps/web`):** Audited GSC export showing daily impressions surging +118% post-Oct 20 release (`~1,042/day` → `2,277/day` 7-day avg, peaking at `2,799/day` on Nov 23). Identified 12 new duplicate/hash-suffixed Firestore blog slugs in live `sitemap.xml` (`-c53054ed`, `-31a8332f`, `-7e4502a0`, `-9f22c158`, duplicate HELOC/Calgary/Refinance/Surrey/MLI Select $200k slugs). Added `REDIRECTED_BLOG_SLUGS` + `isRedirectedOrDuplicateBlogSlug` in `lib/seo/sitemap.ts`, filtered them from `sitemap.xml` and `/blog`, added `permanentRedirect` in `app/blog/[slug]/page.tsx`, and added 308 permanent redirects in `next.config.mjs`. Added `dataSource?: string` to `types/lender-attachments.d.ts` so owner's generated `canadianLendersData.ts` typechecks cleanly without modifying `apps/web/data/*`.
+- **Verified:**
+  - `apps/web`: `tsc --noEmit --incremental false -p .` → 0 errors; `next lint` → 0 errors/warnings; `node --test "tests/**/*.test.mjs"` → 125/125 pass.
+  - `Kraft Deal Tracker/deploy`: `python -m unittest test_comms_platform.py test_whatsapp_inbox.py test_voice_alerts.py -v` → 12/12 pass locally and 5/5 `test_comms_platform.py` pass on VPS (`31.97.132.41`). `systemctl is-active thinkrr-hook` → `active`; live `http://127.0.0.1:8799/api/comms/overview` verified on VPS; local PWA portal running on `http://127.0.0.1:8790`.
+- **Left in progress / handoff notes:** Four owner data files in `apps/web/data/` remain untouched. Configure Twilio Messaging Service / number `StatusCallback` URL to `https://crm.srv848694.hstgr.cloud/twilio-status` (and expose `/twilio-status` in nginx `crm.conf` alongside `/twilio-whatsapp`) to stream live carrier delivery receipts into `CommsPlatformStore`.
+
+## 2026-11-08: ElevenLabs options reviewed, no production changes
+
+- **Owner correction:** Zero actual usage on every channel; owner prefers newer ElevenLabs realism/multilingual voice. Updated report/FEAT-071/STATUS to recommend ElevenLabs for next Julia build rather than prolonged vendor comparison. Prior volume examples are hypothetical only. Rechecked official model documentation: real-time v4 Turbo supports90+ languages, including English/Hindi/Punjabi. Implementation, account creation, purchases and routing changes not performed; launch checks remain integration acceptance gates.
+
+- **Who:** Codex.
+- **Goal:** Review owner's shared “Choose Your AI Path” page and identify useful possibilities for Kraft.
+- **Done:** FEAT-071 research completed; saved DEVLOG/elevenlabs-options-2026-11-08.md with primary-source links, current pricing, proposed architecture, opportunities, migration limits and pilot decision gates. Proposed FEAT-072 human-controlled Twenty task queue and FEAT-073 optional calculator explanation; multilingual/renewal extensions reuse FEAT-051/023.
+- **Findings:** Existing Twilio number can be retained for a future voice integration. Twenty adapter/durable notification delivery still need our implementation. Native ElevenLabs WhatsApp currently restricts importing numbers on other providers and lists human handoff as pending; no effortless unified migration assumed. Marketing versus detailed language-switching statements need exact model/channel testing. Default published storage US; Enterprise isolated locations do not establish Canadian residency. No cheaper/better-than-Thinkrr claim without comparative calls and invoices.
+- **Verified:** Resolved supplied Google share link to join.elevenlabs.io/agents/v6; read official current pricing, Twilio/WhatsApp, SDK/widget, extraction, signed webhook/retry, testing/versioning, language and residency documentation. Reviewed existing source and October21 handoff. Documentation diff checked; no application tests or new live calls/account checks needed for this research-only change. Owner's four data edits untouched.
+- **Status:** Local documentation uncommitted; no code/provider/account/credential/routing/subscription change. Prior release receipts preserved. BUG-087 template state not rechecked: previous pending claim remains dated October21.
+- **Next:** Owner may select an isolated website pilot before any phone cutover. Preserve no-transfer/no-booking/no-automatic-callback policy and existing notification recipients. Fix/verify receiver and notification reliability independently of vendor selection.
+
 ## 2026-10-21: Generic Kraft team intake and live phone/email proof
 
 - **Who:** Codex; owner authorized wording change and continuing release.

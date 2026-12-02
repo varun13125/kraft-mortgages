@@ -1231,7 +1231,7 @@ export async function getPost(slug: string, opts: { includeDrafts?: boolean } = 
 <hr/>
 
 <div style="background: linear-gradient(135deg, #1f2937 0%, #374151 100%); border-radius: 12px; padding: 1.5rem; margin: 2rem 0;">
-  <p style="color: #9ca3af; font-size: 0.85em; margin: 0;"><strong>Kraft Mortgages</strong><br/># 301 - 1688 152nd Street Surrey BC V4A 2G2</p>
+  <p style="color: #9ca3af; font-size: 0.85em; margin: 0;"><strong>Kraft Mortgages</strong><br/>Unit 201 - 12830 80th Ave, Surrey, BC V3W 3A8</p>
   <p style="color: #6b7280; font-size: 0.75em; margin: 0.75rem 0 0 0;"><em>APR Disclosure: On a $500,000 mortgage with a 5-year fixed rate of 4.39% and a 25-year amortization, the APR is 4.42% assuming a standard closing fee. Rates are subject to qualification and market change.</em></p>
 </div>
 </article>`;
@@ -1355,7 +1355,7 @@ export async function getPost(slug: string, opts: { includeDrafts?: boolean } = 
 <hr/>
 
 <div style="background: linear-gradient(135deg, #1f2937 0%, #374151 100%); border-radius: 12px; padding: 1.5rem; margin: 2rem 0;">
-  <p style="color: #9ca3af; font-size: 0.85em; margin: 0;"><strong>Kraft Mortgages</strong><br/># 301 - 1688 152nd Street Surrey BC V4A 2G2<br/>Serving Clients Across British Columbia and Alberta</p>
+  <p style="color: #9ca3af; font-size: 0.85em; margin: 0;"><strong>Kraft Mortgages</strong><br/>Unit 201 - 12830 80th Ave, Surrey, BC V3W 3A8<br/>Serving Clients Across British Columbia and Alberta</p>
   <p style="color: #6b7280; font-size: 0.75em; margin: 1rem 0 0 0;"><em>Note: This post is for information purposes only and does not constitute legal, real estate, or tax advice. Please consult a realtor for property selection and a tax professional regarding your eligibility for BC Home Flipping Tax exemptions.</em></p>
   <p style="color: #6b7280; font-size: 0.75em; margin: 0.5rem 0 0 0;"><em>APR Disclosure: On a $500,000 mortgage with a 5-year fixed rate of 3.99% and a 25-year amortization, the APR is 4.02% assuming a standard closing fee. Rates are subject to qualification and market change.</em></p>
 </div>
@@ -1880,7 +1880,7 @@ A contractor assumed his $900,000 calculator result was solid. His actual pre-ap
 
 <hr/>
 
-<p><em>Kraft Mortgages | #301 - 1688 152nd Street, Surrey BC V4A 2G2 | Serving British Columbia and Alberta</em></p>`;
+<p><em>Kraft Mortgages | Unit 201 - 12830 80th Ave, Surrey, BC V3W 3A8 | Serving British Columbia and Alberta</em></p>`;
 
     return {
       slug: 'pre-approval-mortgage-calculators-bc-cmhc-changes-2025',

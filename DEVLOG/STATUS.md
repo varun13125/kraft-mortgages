@@ -1,9 +1,15 @@
 # Project Status
 
-**Last updated:** 2026-10-21 — generic Kraft team intake verified; WhatsApp voice-alert window failure identified
-**Branch:** `main`; communications implementation, public-embed correction and keyboard/quiet-style polish pushed/deployed and production verified. Exact deployment SHAs/receipts are in the communications verification log. Four owner data-file changes remain excluded and untouched.
+**Last updated:** 2026-12-02 — Complete Surrey NAP cleanup (`Unit 201 - 12830 80th Ave, V3W 3A8`), GSC duplicate blog consolidation, `/review` redirect, JSON-LD verification fix, and `BUG-087` Meta template approval (`HX4b427c4b28693efa556ace4ad1501d8d` `approved`)
+**Branch:** `main` (`origin/main` updated via clean release worktree; local `1aeec4c` unpushed lender-data drift commits and 4 owner `apps/web/data/*` edits preserved untouched).
 
-Latest functional team-intake source84b79a4, deployment dpl_tTJ5CS8u5fHnGhRV3ZLvLsYFw7vx READY/www alias; short natural team reply verified on published API. CRM1424f25 pushed/deployed policy; BUG-087 remains partly fixed pending Meta approval and live template delivery. [October21 receipts](audit-2026-10/communications-evidence/team-intake-2026-10-21.md).
+Latest communications/CRM status: all 6 Twilio/Meta WhatsApp Content templates (including `BUG-087` `kraft_voice_message_alert_v1` `HX4b427c4b28693efa556ace4ad1501d8d`) confirmed `approved` on live Twilio Content API (2026-12-02); Comms OS (`comms_platform.py`, `/twilio-status`, PWA portal) live in `Kraft Deal Tracker` / Hostinger VPS. Prior team-intake receipts: [October21 receipts](audit-2026-10/communications-evidence/team-intake-2026-10-21.md).
+
+## Latest review (2026-11-08)
+
+Owner clarified **zero actual usage on all channels** and preference for ElevenLabs' newer realistic multilingual voice. Updated recommendation: ElevenLabs is the target for the proposed next Julia build; no prolonged Thinkrr/traffic comparison needed. Controlled integration checks remain necessary before launch. This clarification is not a completed build or production routing authorization.
+
+[ElevenLabs assessment and proposed pilot](elevenlabs-options-2026-11-08.md): official linked landing page, current capabilities/pricing and existing source reviewed. FEAT-071 review complete; isolated website message-intake pilot proposed, no migration authorized or implemented. Keep Twenty/Twilio/team wording and no-transfer/no-booking rules. FEAT-072 proposes owner-controlled team follow-up queue; FEAT-073 is a separate future calculator-voice expansion. Native WhatsApp multi-provider restrictions and backend delivery/security issues require independent treatment. No live account, routing, template approval or pipeline retest today: BUG-087's pending state above is the October21 observation, not a November8 verification. Documentation only, uncommitted; four owner data files untouched.
 
 ## What this project is
 
@@ -74,6 +80,8 @@ Owner must rotate Twilio token exposed by provider UI and rejected VPS OpenRoute
 9. **Decisions still open:** marketing claims (BUG-014), business facts (BUG-036), APR disclosure (BUG-037), A-vs-B tax-years default (BUG-043), add `build_approved_directories.py` to the scheduled sync (BUG-028), fix CTBC + private-second rows upstream in the Hermes generator (BUG-027/055).
 
 ## Next up for agents (in order)
+
+ElevenLabs is an optional future pilot (FEAT-071); review [the assessment](elevenlabs-options-2026-11-08.md) before implementation. Do not interpret platform research as authorization to change Julia's role, provider routing, WhatsApp ownership or purchase a subscription.
 
 0. **BUG-087:** check Meta approval for voice template HX4b427c4b28693efa556ace4ad1501d8d, then verify a controlled existing-owner alert and final delivery. Deployed helper already selects it when approved. Companion voice_alerts.py must deploy with thinkrr-hook.py; preserve owner34-line mirror. Coordinate durable retries with BUG-083. Generic team wording does not authorize automatic callbacks or assignments.
 

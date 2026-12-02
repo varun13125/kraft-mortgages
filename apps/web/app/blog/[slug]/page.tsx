@@ -5,13 +5,14 @@ import { Metadata } from 'next';
 // draft resolves to 404 (and the noindex branch below is a second safety net).
 export const revalidate = 300;
 import { cache } from 'react';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import Footer from '@/components/Footer';
 import { BUSINESS } from '@/lib/seo/business-config';
 import { ORG_ID } from '@/lib/seo/jsonld';
 import { OG_DEFAULTS } from '@/lib/seo/og';
+import { REDIRECTED_BLOG_SLUGS } from '@/lib/seo/sitemap';
 import { Calendar, User, ArrowLeft, Clock, Tag } from 'lucide-react';
 import { getPost } from '@/lib/db/firestore';
 import Navigation from '@/components/Navigation';
@@ -212,6 +213,9 @@ export default async function BlogPostPage({
 }: {
   params: { slug: string }
 }) {
+  if (REDIRECTED_BLOG_SLUGS[params.slug]) {
+    permanentRedirect(REDIRECTED_BLOG_SLUGS[params.slug]);
+  }
   const rawPost = await getFsPost(params.slug);
   const post = transformGoogleSheetsPost(rawPost);
 

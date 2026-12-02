@@ -12,13 +12,19 @@ const { orgJsonLd, faqJsonLd, breadcrumbJsonLd, cityServiceJsonLd, ORG_ID } = mo
 const errors = [];
 const org = orgJsonLd();
 const orgNode = org['@graph'].find(
-  (n) => (Array.isArray(n['@type']) ? n['@type'].includes('MortgageBroker') : n['@type'] === 'MortgageBroker')
+  (n) => (Array.isArray(n['@type']) ? n['@type'].includes('FinancialService') : n['@type'] === 'FinancialService')
 );
-if (!orgNode) errors.push('orgJsonLd: no MortgageBroker node');
+if (!orgNode) errors.push('orgJsonLd: no FinancialService node');
 if (orgNode && orgNode['@id'] !== ORG_ID) errors.push(`orgJsonLd: @id mismatch ${orgNode['@id']} vs ${ORG_ID}`);
 if (orgNode && !orgNode.telephone?.includes('604-359-5993')) errors.push('orgJsonLd: wrong telephone');
 if (orgNode && !orgNode.logo?.endsWith('kraft-logo.png')) errors.push('orgJsonLd: wrong logo url');
 if (orgNode && orgNode.foundingDate !== '2014-01-01') errors.push('orgJsonLd: wrong foundingDate');
+if (orgNode && orgNode.address?.streetAddress !== 'Unit 201 - 12830 80th Ave') {
+  errors.push(`orgJsonLd: wrong streetAddress ${orgNode.address?.streetAddress}`);
+}
+if (orgNode && orgNode.address?.postalCode !== 'V3W 3A8') {
+  errors.push(`orgJsonLd: wrong postalCode ${orgNode.address?.postalCode}`);
+}
 
 const hasWebsite = org['@graph'].some((n) => n['@type'] === 'WebSite');
 if (!hasWebsite) errors.push('orgJsonLd: missing WebSite graph (sitelinks search box)');

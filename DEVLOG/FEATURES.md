@@ -116,3 +116,11 @@ Pick from the top. P0 items also close open `BUG`s, noted in the **Closes** colu
 | FEAT-068 | Per-person FHSA/HBP/down-payment timeline with room, dates, repayments, liquid cash vs later refunds and closing reserve. | P1 | M | open |
 | FEAT-069 | Migrate the remaining 50 legacy calculator bodies to CalculatorShell and the complete shared result/assumptions contract, preserving each existing model and controls. All already receive the scoped restrained theme. | P2 | L | open |
 | FEAT-070 | Extend the renewal decision workflow to different opening balances, cash-out and financed transaction costs with explicit use-of-funds reconciliation; retain the same-horizon economic comparison. | P2 | M | open |
+
+## 2026-11-08 voice-platform review additions
+
+| ID | Feature | Priority | Effort | Status |
+| --- | --- | --- | --- | --- |
+| FEAT-071 | Next Julia build on recommended ElevenLabs platform: owner confirms zero usage and prefers newer realistic multilingual voice. Structured Twenty message capture, website/phone launch checks, existing Twilio number; preserve no-transfer/no-booking/team wording. See elevenlabs-options-2026-11-08.md. | P1 | M | review updated (2026-11-08); implementation proposed, not started |
+| FEAT-072 | Owner-controlled follow-up queue in Twenty: message category, callback preference/time zone, human assignee/acknowledgement/completion and overdue visibility; no automatic calls or round-robin assignment. Complements FEAT-002 durable delivery. | P1 | M | proposed; not implemented |
+| FEAT-073 | Optional voice explanation of payment/renewal/MLI scenarios using validated calculator engines and explicit current inputs; separate expansion beyond Julia's current message-only role. | P2 | M | proposed; requires owner scope decision |
