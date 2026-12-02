@@ -17,10 +17,10 @@ export const BUSINESS = {
   imageUrls: ['https://www.kraftmortgages.ca/og-default.jpg'],
 
   // NAP — one canonical format. Used everywhere.
-  telephone: '+1-604-359-5993',           // primary 24/7 advisory call & SMS lead line
-  telephoneDisplay: '(604) 359-5993',
-  secondaryPhone: '+1-604-593-1550',      // Surrey Head Office Desk
-  secondaryPhoneDisplay: '604-593-1550',
+  telephone: '+1-604-593-1550',           // primary Surrey head office desk (canonical NAP)
+  telephoneDisplay: '(604) 593-1550',
+  secondaryPhone: '+1-604-359-5993',      // 24/7 AI Assistant (Julia) & WhatsApp line
+  secondaryPhoneDisplay: '(604) 359-5993',
   email: 'info@kraftmortgages.ca',
   principalBroker: 'Manpreet Dhaliwal', // Owner-confirmed 2026-10-20
   president: 'Varun Chaudhry',

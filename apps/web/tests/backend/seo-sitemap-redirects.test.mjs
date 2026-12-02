@@ -17,10 +17,11 @@ const nextConfigText = readFileSync(
   "utf8"
 );
 
-test("canonical NAP uses Unit 201 - 12830 80th Ave, V3W 3A8 and (604) 359-5993", () => {
+test("canonical NAP uses Unit 201 - 12830 80th Ave, V3W 3A8, primary office (604) 593-1550, and secondary AI/WhatsApp (604) 359-5993", () => {
   assert.equal(BUSINESS.address.streetAddress, "Unit 201 - 12830 80th Ave");
   assert.equal(BUSINESS.address.postalCode, "V3W 3A8");
-  assert.equal(BUSINESS.telephone, "+1-604-359-5993");
+  assert.equal(BUSINESS.telephone, "+1-604-593-1550");
+  assert.equal(BUSINESS.secondaryPhone, "+1-604-359-5993");
 });
 
 test("duplicate, superseded, and hash-suffixed blog slugs are excluded from sitemap", () => {

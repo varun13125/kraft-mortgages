@@ -18,6 +18,14 @@ Older history (2025-08 → 2026-10-04) lives in `/AI_CONTEXT_LOG.md`.
 
 ---
 
+## 2026-12-02 (follow-up): Restore (604) 593-1550 as primary official office NAP & keep (604) 359-5993 as secondary 24/7 AI/WhatsApp line
+
+- **Who:** Antigravity (owner clarification: "(604) 593-1550 is still the correct number for the office. The other number was just for marketing so we have Ai agent there.").
+- **Commit(s):** Clean release branch from `origin/main` (`e2b3be8`) pushed to `origin/main` (leaving unpushed local `1aeec4c` and 4 `apps/web/data/*` files untouched).
+- **Goal:** Swap primary `BUSINESS.telephone` back to `+1-604-593-1550` (`(604) 593-1550`) across `business-config.ts`, JSON-LD, Footer, About, Contact, Privacy, Terms, Varun, Blog, PDF reports, `llms.txt`, `llms-full.txt`, `verify-jsonld.mjs`, and `seo-sitemap-redirects.test.mjs`, while keeping `(604) 359-5993` (`BUSINESS.secondaryPhone`) for 24/7 AI Assistant (Julia), WhatsApp, and marketing channels (and keeping `604-727-1579` removed).
+- **Done:** Updated all 16 files including `AdvisorHelp.tsx`'s `BUSINESS.secondaryPhone` binding now resolving back to `(604) 359-5993` while sitewide JSON-LD/Hero/Contact/Footer NAP points to `(604) 593-1550`.
+- **Verified:** Worktree `tsc`, `next lint`, `node --test` (128/128), `verify-jsonld.mjs`, and `next build` (126/126), plus live `www.kraftmortgages.ca` checks.
+
 ## 2026-12-02: Complete NAP cleanup, SEO blog consolidation release, /review redirect, and BUG-087 approval verification
 
 - **Who:** Antigravity (authorized by owner "Yes fix it all and do the needful", confirming `Unit 201 - 12830 80th Ave, V3W 3A8`).

@@ -523,7 +523,7 @@ export function buildCalculatorReport({
   const contactLines = [
     "Varun Chaudhry — Senior Mortgage Broker",
     "Unit 201 - 12830 80th Ave, Surrey, BC V3W 3A8",
-    "24/7 Advisory (Call/Text): (604) 359-5993  |  Office: 604-593-1550",
+    "Office: (604) 593-1550  |  24/7 AI & WhatsApp: (604) 359-5993",
     "Email: info@kraftmortgages.ca",
     "Website: kraftmortgages.ca",
   ];

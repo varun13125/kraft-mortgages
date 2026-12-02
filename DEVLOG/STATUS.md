@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-12-02 — Complete Surrey NAP cleanup (`Unit 201 - 12830 80th Ave, V3W 3A8`), GSC duplicate blog consolidation, `/review` redirect, JSON-LD verification fix, and `BUG-087` Meta template approval (`HX4b427c4b28693efa556ace4ad1501d8d` `approved`)
+**Last updated:** 2026-12-02 — Primary official office phone restored to `(604) 593-1550` across canonical NAP/JSON-LD with `(604) 359-5993` as 24/7 AI/WhatsApp line; Surrey address `Unit 201 - 12830 80th Ave, V3W 3A8`, GSC duplicate blog consolidation, and `BUG-087` Meta template approval (`HX4b427c4b28693efa556ace4ad1501d8d` `approved`)
 **Branch:** `main` (`origin/main` updated via clean release worktree; local `1aeec4c` unpushed lender-data drift commits and 4 owner `apps/web/data/*` edits preserved untouched).
 
 Latest communications/CRM status: all 6 Twilio/Meta WhatsApp Content templates (including `BUG-087` `kraft_voice_message_alert_v1` `HX4b427c4b28693efa556ace4ad1501d8d`) confirmed `approved` on live Twilio Content API (2026-12-02); Comms OS (`comms_platform.py`, `/twilio-status`, PWA portal) live in `Kraft Deal Tracker` / Hostinger VPS. Prior team-intake receipts: [October21 receipts](audit-2026-10/communications-evidence/team-intake-2026-10-21.md).

@@ -279,12 +279,12 @@ export default function ContactPage() {
                       <Phone className="w-6 h-6 text-gold-400" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-medium text-gray-100 mb-2">24/7 Advisory Line (Call or Text)</h3>
-                      <p className="text-gray-400 mb-2">Call or message anytime for immediate assistance</p>
-                      <a href="tel:+16043595993" className="text-gold-400 hover:text-gold-300 transition-colors font-semibold block mb-1">
-                        (604) 359-5993
+                      <h3 className="text-lg font-medium text-gray-100 mb-2">Office Phone</h3>
+                      <p className="text-gray-400 mb-2">Call our Surrey head office</p>
+                      <a href="tel:+16045931550" className="text-gold-400 hover:text-gold-300 transition-colors font-semibold block mb-1">
+                        (604) 593-1550
                       </a>
-                      <span className="text-sm text-gray-400">Surrey Office: <a href="tel:604-593-1550" className="text-gold-400 hover:underline">604-593-1550</a></span>
+                      <span className="text-sm text-gray-400">24/7 AI Assistant &amp; WhatsApp: <a href="tel:+16043595993" className="text-gold-400 hover:underline">(604) 359-5993</a></span>
                     </div>
                   </div>
 

@@ -384,13 +384,13 @@ export default async function BlogPage() {
               </p>
               <div className="grid md:grid-cols-3 gap-6 mb-8">
                 <div className="bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 rounded-lg p-6">
-                  <h3 className="font-bold text-gray-100 mb-2">📞 24/7 Advisory (Call or Text)</h3>
-                  <p className="text-gray-400 mb-3">Speak or message with our advisory team anytime</p>
+                  <h3 className="font-bold text-gray-100 mb-2">📞 Call Office</h3>
+                  <p className="text-gray-400 mb-3">Speak with our Surrey advisory team</p>
                   <a
-                    href="tel:+16043595993"
+                    href="tel:+16045931550"
                     className="text-gold-400 hover:text-gold-300 font-medium transition-colors"
                   >
-                    (604) 359-5993
+                    (604) 593-1550
                   </a>
                 </div>
                 <div className="bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 rounded-lg p-6">

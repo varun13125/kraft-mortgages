@@ -567,8 +567,8 @@ export default function PrivacyPolicyPage() {
                     </h3>
                     <p className="text-slate-400 mb-1">Privacy Email: <a href="mailto:privacy@kraftmortgages.ca" className="text-slate-200 hover:text-gold-400 font-medium">privacy@kraftmortgages.ca</a></p>
                     <p className="text-slate-400 mb-1">Contact Email: <a href="mailto:info@kraftmortgages.ca" className="text-slate-200 hover:text-gold-400 font-medium">info@kraftmortgages.ca</a></p>
-                    <p className="text-slate-400 mb-1">24/7 Advisory (Call/Text): <a href="tel:+16043595993" className="text-slate-200 hover:text-gold-400">(604) 359-5993</a></p>
-                    <p className="text-slate-400">Head Office Phone: <a href="tel:604-593-1550" className="text-slate-200 hover:text-gold-400">604-593-1550</a></p>
+                    <p className="text-slate-400 mb-1">Head Office Phone: <a href="tel:+16045931550" className="text-slate-200 hover:text-gold-400">(604) 593-1550</a></p>
+                    <p className="text-slate-400">24/7 AI &amp; WhatsApp Line: <a href="tel:+16043595993" className="text-slate-200 hover:text-gold-400">(604) 359-5993</a></p>
                   </div>
                 </div>
                 <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-400">

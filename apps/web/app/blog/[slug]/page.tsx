@@ -454,9 +454,9 @@ export default async function BlogPostPage({
               </p>
               <div className="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
                 <div className="bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 rounded-lg p-6">
-                  <h3 className="font-bold text-gray-100 mb-4">📞 Call or Text 24/7</h3>
-                  <p className="text-gray-400 mb-2">24/7 Advisory (Call/Text): <a href="tel:+16043595993" className="text-gold-400 hover:text-gold-300 font-medium transition-colors">(604) 359-5993</a></p>
-                  <p className="text-gray-400">Surrey Office: <a href="tel:604-593-1550" className="text-gold-400 hover:text-gold-300 font-medium transition-colors">604-593-1550</a></p>
+                  <h3 className="font-bold text-gray-100 mb-4">📞 Call Us</h3>
+                  <p className="text-gray-400 mb-2">Surrey Office: <a href="tel:+16045931550" className="text-gold-400 hover:text-gold-300 font-medium transition-colors">(604) 593-1550</a></p>
+                  <p className="text-gray-400">24/7 AI &amp; WhatsApp: <a href="tel:+16043595993" className="text-gold-400 hover:text-gold-300 font-medium transition-colors">(604) 359-5993</a></p>
                 </div>
                 <div className="bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 rounded-lg p-6">
                   <h3 className="font-bold text-gray-100 mb-4">✉️ Email &amp; Online</h3>

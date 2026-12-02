@@ -358,8 +358,8 @@ export default function TermsOfServicePage() {
                       <Phone className="w-4 h-4 text-gold-400" />
                       Contact Channels
                     </h3>
-                    <p className="text-slate-400 mb-1">24/7 Advisory (Call/Text): <a href="tel:+16043595993" className="text-slate-200 hover:text-gold-400">(604) 359-5993</a></p>
-                    <p className="text-slate-400 mb-1">Office Telephone: <a href="tel:604-593-1550" className="text-slate-200 hover:text-gold-400">604-593-1550</a></p>
+                    <p className="text-slate-400 mb-1">Office Telephone: <a href="tel:+16045931550" className="text-slate-200 hover:text-gold-400">(604) 593-1550</a></p>
+                    <p className="text-slate-400 mb-1">24/7 AI &amp; WhatsApp Line: <a href="tel:+16043595993" className="text-slate-200 hover:text-gold-400">(604) 359-5993</a></p>
                     <p className="text-slate-400">Compliance Email: <a href="mailto:info@kraftmortgages.ca" className="text-slate-200 hover:text-gold-400">info@kraftmortgages.ca</a></p>
                   </div>
                 </div>
