@@ -1,4 +1,4 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.kraftmortgages.ca';
 
@@ -425,8 +425,41 @@ export interface BlogPost {
   updatedAt?: Date;
 }
 
+/**
+ * Superseded, duplicate, or hash-suffixed Firestore blog slugs that permanently
+ * redirect (308) in next.config.mjs to their canonical article or calculator.
+ * Must NEVER be emitted in sitemap.xml or listed on /blog to prevent Google
+ * Search Console "Page with redirect" and "Crawled - currently not indexed"
+ * cannibalization.
+ */
+export const REDIRECTED_BLOG_SLUGS: Record<string, string> = {
+  'private-mortgage-bc-spring-2026': '/blog/private-mortgage-bc',
+  'b-lending-bc-complete-guide-spring-2026': '/blog/b-lending-bc-alternative-mortgage-guide-2026',
+  'how-to-use-a-loan-calculator-in-canada-c53054ed': '/calculators/payment',
+  'self-employed-mortgage-bc-banks-say-no-31a8332f': '/blog/self-employed-mortgage-bc-2026-guide',
+  'mortgage-broker-vs-bank-bc-7e4502a0': '/blog/mortgage-broker-surrey-vs-big-banks-which-is-better-for-your-complex-financing',
+  'mortgage-affordability-calculator-canada-9f22c158': '/calculators/affordability',
+  'heloc-vs-refinance-bc-2026': '/blog/heloc-vs-refinance-bc-2026-guide',
+  'calgary-mortgage-broker-guide-2026-rates-rules-how-to-get-the-best-deal': '/blog/calgary-mortgage-broker-guide-2026',
+  'mortgage-refinance-guide-bc-when-why-and-how-to-refinance-your-home-in-2026': '/blog/mortgage-refinance-guide-bc-2026',
+  'best-surrey-neighbourhoods-first-time-buyers-spring-2026': '/blog/best-surrey-neighbourhoods-first-time-buyers-2026',
+  'first-time-home-buyer-guide-surrey-bc-2026': '/blog/first-time-home-buyer-bc-2026-guide',
+  'mli-select-program-changes-explained-in-under-3-minutes-how-bc-developers-can-save-200000-in-2026': '/blog/how-we-saved-client-200k-mli-select-guide',
+  'the-ultimate-guide-to-mli-select-savings-how-developers-can-save-200k-in-2026': '/blog/how-we-saved-client-200k-mli-select-guide',
+  '5-steps-to-navigating-2026s-tightened-self-employed-lending-rules': '/blog/self-employed-mortgage-bc-2026-guide',
+};
+
+const HASH_SUFFIX_SLUG_RE = /-[0-9a-f]{8}$/i;
+
+export function isRedirectedOrDuplicateBlogSlug(slug: string): boolean {
+  if (!slug) return true;
+  const clean = slug.trim().replace(/^\/+|\/+$/g, '');
+  return Boolean(REDIRECTED_BLOG_SLUGS[clean] || HASH_SUFFIX_SLUG_RE.test(clean));
+}
+
 export function generateSitemap(blogPosts: BlogPost[] = []): MetadataRoute.Sitemap {
   const currentDate = new Date();
+  const canonicalBlogPosts = blogPosts.filter((p) => p && !isRedirectedOrDuplicateBlogSlug(p.slug));
 
   // Combine all static pages
   const staticPages = [
@@ -456,7 +489,7 @@ export function generateSitemap(blogPosts: BlogPost[] = []): MetadataRoute.Sitem
   }));
 
   // Blog index lastmod = newest post date (falls back to now when there are no posts).
-  const newestPostTime = blogPosts.reduce((max, p) => {
+  const newestPostTime = canonicalBlogPosts.reduce((max, p) => {
     const t = new Date(p.updatedAt || p.publishedAt).getTime();
     return Number.isFinite(t) && t > max ? t : max;
   }, 0);
@@ -469,7 +502,7 @@ export function generateSitemap(blogPosts: BlogPost[] = []): MetadataRoute.Sitem
       changeFrequency: 'daily' as const,
       priority: 0.9,
     },
-    ...blogPosts.map((post) => ({
+    ...canonicalBlogPosts.map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}`,
       lastModified: post.updatedAt || post.publishedAt,
       changeFrequency: 'monthly' as const,

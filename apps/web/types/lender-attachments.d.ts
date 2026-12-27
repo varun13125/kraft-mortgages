@@ -6,5 +6,6 @@ import type { LenderAttachmentItem } from "../data/canadianLendersData";
 declare module "../data/canadianLendersData" {
   interface LenderDetail {
     attachments?: (Omit<LenderAttachmentItem, "description"> & { description?: string })[];
+    dataSource?: string;
   }
 }

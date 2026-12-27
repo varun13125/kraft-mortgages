@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-10-13T09:00:32.419563+00:00",
+  "generated_utc": "2026-12-26T10:14:33.990977+00:00",
   "lenders": {
     "ATB Financial": {
       "lender_type": "Bank",
@@ -16,6 +16,12 @@
               "stated_income"
             ],
             "policy": "Income - BFS Stated (Sagen & CG Program)"
+          },
+          {
+            "value": [
+              "bank_statements"
+            ],
+            "policy": "Income - BFS (Other BFS Programs, Bank Statement etc)"
           }
         ],
         "max_ltv": [
@@ -114,6 +120,10 @@
             "policy": "Credit History: Bruised credit, consumer proposals, bankruptcy"
           },
           {
+            "value": 55.0,
+            "policy": "Debt Servicing"
+          },
+          {
             "value": 75.0,
             "policy": "Property Type"
           },
@@ -136,6 +146,10 @@
             "policy": "Equity & Net Worth Lending"
           },
           {
+            "value": 55.0,
+            "policy": "Income - BFS (Other BFS Programs, Bank Statement etc)"
+          },
+          {
             "value": 50.0,
             "policy": "Beacon/FICO Scores"
           },
@@ -148,6 +162,10 @@
           {
             "value": 55.0,
             "policy": "Equity & Net Worth Lending"
+          },
+          {
+            "value": 55.0,
+            "policy": "Income - BFS (Other BFS Programs, Bank Statement etc)"
           },
           {
             "value": 50.0,
@@ -181,6 +199,16 @@
             "policy": "Income - BFS Stated (Sagen & CG Program)"
           }
         ],
+        "bfs_min_years": [
+          {
+            "value": 2,
+            "policy": "Income - BFS (Other BFS Programs, Bank Statement etc)"
+          },
+          {
+            "value": 2,
+            "policy": "Income - BFS Confirmed"
+          }
+        ],
         "min_beacon": [
           {
             "value": 550,
@@ -195,14 +223,12 @@
             "policy": "Beacon/FICO Scores"
           },
           {
+            "value": 640,
+            "policy": "Debt Servicing"
+          },
+          {
             "value": 700,
             "policy": "Rentals - Amortization, LTV, Debt Servicing & Gifted Down Payment"
-          }
-        ],
-        "bfs_min_years": [
-          {
-            "value": 2,
-            "policy": "Income - BFS Confirmed"
           }
         ],
         "max_acres": [
@@ -254,10 +280,53 @@
     "Alterna": {
       "lender_type": "Credit Union",
       "criteria": {
+        "min_beacon": [
+          {
+            "value": 600,
+            "policy": "Cottage & Recreational Properties"
+          },
+          {
+            "value": 600,
+            "policy": "Beacon/FICO Scores"
+          },
+          {
+            "value": 680,
+            "policy": "Debt Servicing"
+          },
+          {
+            "value": 680,
+            "policy": "Rentals - General Information"
+          },
+          {
+            "value": 680,
+            "policy": "Sliding Scale"
+          }
+        ],
+        "gds_max": [
+          {
+            "value": 39.0,
+            "policy": "Cottage & Recreational Properties"
+          },
+          {
+            "value": 39.0,
+            "policy": "Debt Servicing"
+          }
+        ],
+        "tds_max": [
+          {
+            "value": 44.0,
+            "policy": "Cottage & Recreational Properties"
+          },
+          {
+            "value": 44.0,
+            "policy": "Debt Servicing"
+          }
+        ],
         "bfs_documents": [
           {
             "value": [
-              "stated_income"
+              "stated_income",
+              "bank_statements"
             ],
             "policy": "Income - BFS (Other BFS Programs, Bank Statement etc)"
           },
@@ -290,28 +359,14 @@
             "policy": "Amortization"
           },
           {
-            "value": 70.0,
-            "policy": "Rentals - Amortization, LTV, Debt Servicing & Gifted Down Payment"
-          },
-          {
-            "value": 70.0,
-            "policy": "Rentals - General Information"
+            "value": 65.0,
+            "policy": "Sliding Scale"
           }
         ],
         "max_amortization_years": [
           {
             "value": 30,
             "policy": "Amortization"
-          }
-        ],
-        "min_beacon": [
-          {
-            "value": 600,
-            "policy": "Beacon/FICO Scores"
-          },
-          {
-            "value": 680,
-            "policy": "Rentals - General Information"
           }
         ],
         "rental_method": [
@@ -373,15 +428,11 @@
     "Aspire by Strive Capital": {
       "lender_type": "Alternate",
       "criteria": {
-        "bfs_documents": [
-          {
-            "value": [
-              "bank_statements"
-            ],
-            "policy": "Income - BFS (Other BFS Programs, Bank Statement etc)"
-          }
-        ],
         "max_ltv": [
+          {
+            "value": 80.0,
+            "policy": "Income - BFS (Other BFS Programs, Bank Statement etc)"
+          },
           {
             "value": 80.0,
             "policy": "Secondary Financing"
@@ -399,13 +450,11 @@
             "policy": "Rentals - Amortization, LTV, Debt Servicing & Gifted Down Payment"
           }
         ],
-        "max_amortization_years": [
-          {
-            "value": 40,
-            "policy": "Amortization"
-          }
-        ],
         "min_beacon": [
+          {
+            "value": 600,
+            "policy": "Income - BFS (Other BFS Programs, Bank Statement etc)"
+          },
           {
             "value": 600,
             "policy": "Beacon/FICO Scores"
@@ -413,6 +462,38 @@
           {
             "value": 620,
             "policy": "Rentals - General Information"
+          }
+        ],
+        "gds_max": [
+          {
+            "value": 50.0,
+            "policy": "Income - BFS (Other BFS Programs, Bank Statement etc)"
+          }
+        ],
+        "tds_max": [
+          {
+            "value": 50.0,
+            "policy": "Income - BFS (Other BFS Programs, Bank Statement etc)"
+          }
+        ],
+        "bfs_documents": [
+          {
+            "value": [
+              "bank_statements"
+            ],
+            "policy": "Income - BFS (Other BFS Programs, Bank Statement etc)"
+          },
+          {
+            "value": [
+              "stated_income"
+            ],
+            "policy": "Income - BFS Stated (Sagen & CG Program)"
+          }
+        ],
+        "max_amortization_years": [
+          {
+            "value": 40,
+            "policy": "Amortization"
           }
         ],
         "rental_method": [
@@ -471,7 +552,7 @@
             "policy": "Equity & Net Worth Lending"
           },
           {
-            "value": 90.0,
+            "value": 80.0,
             "policy": "Income - BFS Stated (Sagen & CG Program)"
           },
           {
@@ -483,7 +564,7 @@
             "policy": "Second Homes / Family Plan"
           },
           {
-            "value": 80.0,
+            "value": 65.0,
             "policy": "HELOC Products - General"
           },
           {
@@ -509,7 +590,7 @@
             "policy": "Second Homes / Family Plan"
           },
           {
-            "value": 600,
+            "value": 680,
             "policy": "Debt Servicing"
           },
           {
@@ -568,6 +649,12 @@
               "financial_statements"
             ],
             "policy": "Income - BFS Confirmed"
+          },
+          {
+            "value": [
+              "stated_income"
+            ],
+            "policy": "Income - BFS Stated (Sagen & CG Program)"
           },
           {
             "value": [
@@ -709,6 +796,12 @@
           },
           {
             "value": [
+              "bank_statements"
+            ],
+            "policy": "Income - BFS (Other BFS Programs, Bank Statement etc)"
+          },
+          {
+            "value": [
               "stated_income"
             ],
             "policy": "Income - BFS Stated (Sagen & CG Program)"
@@ -774,6 +867,18 @@
               "noa_t1"
             ],
             "policy": "Income - BFS Confirmed"
+          },
+          {
+            "value": [
+              "bank_statements"
+            ],
+            "policy": "Income - BFS (Other BFS Programs, Bank Statement etc)"
+          },
+          {
+            "value": [
+              "stated_income"
+            ],
+            "policy": "Income - BFS Stated (Sagen & CG Program)"
           }
         ],
         "min_beacon": [
@@ -1783,7 +1888,6 @@
         "APV (Auto Property Valuation)",
         "Cashback & Speciality Products",
         "Digital Signing",
-        "Equity & Net Worth Lending",
         "Flex Down",
         "Income - Assured Income for the Severely Handicapped (AISH)",
         "Income - BFS Enhanced",
@@ -2003,16 +2107,6 @@
     "Coastal Community": {
       "lender_type": "Credit Union",
       "criteria": {
-        "max_ltv": [
-          {
-            "value": 60.0,
-            "policy": "Equity & Net Worth Lending"
-          },
-          {
-            "value": 75.0,
-            "policy": "Raw Land"
-          }
-        ],
         "min_beacon": [
           {
             "value": 700,
@@ -2021,6 +2115,12 @@
           {
             "value": 600,
             "policy": "Beacon/FICO Scores"
+          }
+        ],
+        "max_ltv": [
+          {
+            "value": 75.0,
+            "policy": "Raw Land"
           }
         ],
         "max_amortization_years": [
@@ -2090,10 +2190,6 @@
             "policy": "Equity & Net Worth Lending"
           },
           {
-            "value": 75.0,
-            "policy": "Income - BFS (Other BFS Programs, Bank Statement etc)"
-          },
-          {
             "value": 80.0,
             "policy": "Mobiles & Modulars"
           },
@@ -2104,6 +2200,10 @@
           {
             "value": 80.0,
             "policy": "Second Homes / Family Plan"
+          },
+          {
+            "value": 65.0,
+            "policy": "Secondary Financing"
           }
         ],
         "min_beacon": [
@@ -2114,6 +2214,10 @@
           {
             "value": 620,
             "policy": "HELOC Products - General"
+          },
+          {
+            "value": 680,
+            "policy": "Income - BFS (Other BFS Programs, Bank Statement etc)"
           },
           {
             "value": 620,
@@ -2160,6 +2264,7 @@
           {
             "value": [
               "stated_income",
+              "bank_statements",
               "noa_t1",
               "financial_statements"
             ],
@@ -2193,10 +2298,6 @@
           {
             "value": 5.0,
             "policy": "Acreages & Rural - Maximum Property Size"
-          },
-          {
-            "value": 5.0,
-            "policy": "Acreages and Rural - General Information"
           }
         ],
         "max_amortization_years": [
@@ -2285,20 +2386,8 @@
             "policy": "Cottage & Recreational Properties"
           },
           {
-            "value": 95.0,
-            "policy": "Types of Financing"
-          }
-        ],
-        "rental_method": [
-          {
-            "value": "offset",
-            "policy": "Rentals - Income"
-          }
-        ],
-        "rental_pct": [
-          {
-            "value": 90.0,
-            "policy": "Rentals - Income"
+            "value": 80.0,
+            "policy": "Sliding Scale"
           }
         ]
       },
@@ -2389,6 +2478,10 @@
           {
             "value": 650,
             "policy": "Rentals - General Information"
+          },
+          {
+            "value": 600,
+            "policy": "Types of Financing"
           }
         ],
         "max_ltv": [
@@ -2399,18 +2492,34 @@
           {
             "value": 80.0,
             "policy": "Maximum or Minimum Amounts"
+          },
+          {
+            "value": 90.0,
+            "policy": "Rentals - General Information"
+          },
+          {
+            "value": 80.0,
+            "policy": "Sliding Scale"
           }
         ],
         "gds_max": [
           {
             "value": 45.0,
             "policy": "Rentals - Amortization, LTV, Debt Servicing & Gifted Down Payment"
+          },
+          {
+            "value": 55.0,
+            "policy": "Types of Financing"
           }
         ],
         "tds_max": [
           {
             "value": 50.0,
             "policy": "Rentals - Amortization, LTV, Debt Servicing & Gifted Down Payment"
+          },
+          {
+            "value": 60.0,
+            "policy": "Types of Financing"
           }
         ]
       },
@@ -2519,6 +2628,14 @@
           {
             "value": true,
             "policy": "Rentals - Income"
+          }
+        ],
+        "bfs_documents": [
+          {
+            "value": [
+              "stated_income"
+            ],
+            "policy": "Income - BFS Stated (Sagen & CG Program)"
           }
         ]
       },
@@ -3139,6 +3256,12 @@
           },
           {
             "value": [
+              "stated_income"
+            ],
+            "policy": "Income - BFS Stated (Sagen & CG Program)"
+          },
+          {
+            "value": [
               "bank_statements",
               "noa_t1",
               "financial_statements"
@@ -3623,19 +3746,11 @@
             "policy": "Income - BFS Stated (Sagen & CG Program)"
           }
         ],
-        "bfs_min_years": [
-          {
-            "value": 2,
-            "policy": "Income - BFS Stated (Sagen & CG Program)"
-          }
-        ],
-        "max_acres": [
-          {
-            "value": 5.0,
-            "policy": "Acreages & Rural - Maximum Lending Value"
-          }
-        ],
         "gds_max": [
+          {
+            "value": 39.0,
+            "policy": "Income - BFS Stated (Sagen & CG Program)"
+          },
           {
             "value": 35.0,
             "policy": "Pre Approvals & Rate Holds"
@@ -3647,12 +3762,28 @@
         ],
         "tds_max": [
           {
+            "value": 44.0,
+            "policy": "Income - BFS Stated (Sagen & CG Program)"
+          },
+          {
             "value": 42.0,
             "policy": "Pre Approvals & Rate Holds"
           },
           {
             "value": 44.0,
             "policy": "Rentals - Amortization, LTV, Debt Servicing & Gifted Down Payment"
+          }
+        ],
+        "bfs_min_years": [
+          {
+            "value": 2,
+            "policy": "Income - BFS Stated (Sagen & CG Program)"
+          }
+        ],
+        "max_acres": [
+          {
+            "value": 5.0,
+            "policy": "Acreages & Rural - Maximum Lending Value"
           }
         ],
         "rental_method": [
@@ -3735,6 +3866,12 @@
               "noa_t1"
             ],
             "policy": "Income - BFS Confirmed"
+          },
+          {
+            "value": [
+              "stated_income"
+            ],
+            "policy": "Income - BFS Stated (Sagen & CG Program)"
           }
         ],
         "max_acres": [
@@ -3921,6 +4058,12 @@
               "noa_t1"
             ],
             "policy": "Income - BFS Confirmed"
+          },
+          {
+            "value": [
+              "stated_income"
+            ],
+            "policy": "Income - BFS Stated (Sagen & CG Program)"
           }
         ],
         "max_acres": [
@@ -4170,6 +4313,10 @@
           },
           {
             "value": 80.0,
+            "policy": "Purchase Plus Improvement & Refinance Plus Improvement"
+          },
+          {
+            "value": 80.0,
             "policy": "Second Mortgages"
           },
           {
@@ -4204,6 +4351,10 @@
           },
           {
             "value": 640,
+            "policy": "Purchase Plus Improvement & Refinance Plus Improvement"
+          },
+          {
+            "value": 640,
             "policy": "Second Mortgages"
           },
           {
@@ -4230,6 +4381,18 @@
               "stated_income"
             ],
             "policy": "Income - BFS Stated (Sagen & CG Program)"
+          }
+        ],
+        "gds_max": [
+          {
+            "value": 50.0,
+            "policy": "Purchase Plus Improvement & Refinance Plus Improvement"
+          }
+        ],
+        "tds_max": [
+          {
+            "value": 50.0,
+            "policy": "Purchase Plus Improvement & Refinance Plus Improvement"
           }
         ],
         "max_acres": [
@@ -4712,6 +4875,12 @@
               "financial_statements"
             ],
             "policy": "Income - BFS Confirmed"
+          },
+          {
+            "value": [
+              "stated_income"
+            ],
+            "policy": "Income - BFS Stated (Sagen & CG Program)"
           }
         ],
         "max_amortization_years": [
@@ -5098,7 +5267,7 @@
             "policy": "Income - BFS Enhanced"
           },
           {
-            "value": 80.0,
+            "value": 90.0,
             "policy": "Income - BFS Stated (Sagen & CG Program)"
           },
           {
@@ -5146,10 +5315,6 @@
           {
             "value": 650,
             "policy": "Income - BFS Enhanced"
-          },
-          {
-            "value": 650,
-            "policy": "Income - BFS Stated (Sagen & CG Program)"
           },
           {
             "value": 650,
@@ -5336,10 +5501,6 @@
             "policy": "Income - BFS Confirmed"
           },
           {
-            "value": 650,
-            "policy": "Income - BFS Stated (Sagen & CG Program)"
-          },
-          {
             "value": 600,
             "policy": "Rent-to-Own"
           },
@@ -5410,7 +5571,7 @@
             "policy": "Flex Down"
           },
           {
-            "value": 80.0,
+            "value": 90.0,
             "policy": "Income - BFS Stated (Sagen & CG Program)"
           },
           {
@@ -5511,10 +5672,6 @@
             "policy": "Income - BFS Confirmed"
           },
           {
-            "value": 650,
-            "policy": "Income - BFS Stated (Sagen & CG Program)"
-          },
-          {
             "value": 600,
             "policy": "Rent-to-Own"
           },
@@ -5585,7 +5742,7 @@
             "policy": "Flex Down"
           },
           {
-            "value": 80.0,
+            "value": 90.0,
             "policy": "Income - BFS Stated (Sagen & CG Program)"
           },
           {
@@ -5681,7 +5838,7 @@
             "policy": "Equity & Net Worth Lending"
           },
           {
-            "value": 650,
+            "value": 680,
             "policy": "Beacon/FICO Scores"
           }
         ],
@@ -5789,6 +5946,7 @@
         "bfs_documents": [
           {
             "value": [
+              "stated_income",
               "noa_t1"
             ],
             "policy": "Income - BFS Stated (Sagen & CG Program)"
@@ -6294,6 +6452,10 @@
           {
             "value": 75.0,
             "policy": "Areas for Lending"
+          },
+          {
+            "value": 65.0,
+            "policy": "Equity & Net Worth Lending"
           }
         ],
         "max_amortization_years": [
@@ -6310,6 +6472,18 @@
           {
             "value": 600,
             "policy": "Credit History: Bruised credit, consumer proposals, bankruptcy"
+          },
+          {
+            "value": 575,
+            "policy": "Equity & Net Worth Lending"
+          }
+        ],
+        "bfs_documents": [
+          {
+            "value": [
+              "stated_income"
+            ],
+            "policy": "Income - BFS Stated (Sagen & CG Program)"
           }
         ]
       },
@@ -6372,7 +6546,7 @@
             "policy": "Income - BFS Confirmed"
           },
           {
-            "value": 640,
+            "value": 680,
             "policy": "Income - BFS Stated (Sagen & CG Program)"
           },
           {
@@ -6425,6 +6599,12 @@
               "stated_income"
             ],
             "policy": "Income - BFS (Other BFS Programs, Bank Statement etc)"
+          }
+        ],
+        "bfs_min_years": [
+          {
+            "value": 2,
+            "policy": "Income - BFS Stated (Sagen & CG Program)"
           }
         ],
         "gds_max": [
@@ -6633,6 +6813,12 @@
               "noa_t1"
             ],
             "policy": "Income - BFS Confirmed"
+          },
+          {
+            "value": [
+              "stated_income"
+            ],
+            "policy": "Income - BFS Stated (Sagen & CG Program)"
           }
         ],
         "max_amortization_years": [
@@ -6730,6 +6916,10 @@
           },
           {
             "value": 65.0,
+            "policy": "Debt Servicing"
+          },
+          {
+            "value": 65.0,
             "policy": "HELOC Products - General"
           },
           {
@@ -6741,11 +6931,11 @@
             "policy": "Property Type"
           },
           {
-            "value": 75.0,
+            "value": 50.0,
             "policy": "Rentals - Amortization, LTV, Debt Servicing & Gifted Down Payment"
           },
           {
-            "value": 75.0,
+            "value": 50.0,
             "policy": "Rentals - General Information"
           }
         ],
@@ -6770,11 +6960,15 @@
           },
           {
             "value": 50.0,
-            "policy": "Debt Servicing"
+            "policy": "Second Mortgages"
           },
           {
-            "value": 48.0,
+            "value": 50.0,
             "policy": "Rentals - Amortization, LTV, Debt Servicing & Gifted Down Payment"
+          },
+          {
+            "value": 50.0,
+            "policy": "Rentals - General Information"
           }
         ],
         "tds_max": [
@@ -6784,11 +6978,15 @@
           },
           {
             "value": 50.0,
-            "policy": "Debt Servicing"
+            "policy": "Second Mortgages"
           },
           {
             "value": 50.0,
             "policy": "Rentals - Amortization, LTV, Debt Servicing & Gifted Down Payment"
+          },
+          {
+            "value": 50.0,
+            "policy": "Rentals - General Information"
           }
         ],
         "bfs_documents": [
@@ -6824,6 +7022,10 @@
           {
             "value": 50.0,
             "policy": "Acreages & Rural - Maximum Property Size"
+          },
+          {
+            "value": 5.0,
+            "policy": "Acreage and Rural - Agricultural Zoning"
           }
         ],
         "max_amortization_years": [
@@ -6834,7 +7036,7 @@
         ],
         "rental_method": [
           {
-            "value": "offset",
+            "value": "add_back",
             "policy": "Rentals - Income"
           }
         ],
@@ -6946,13 +7148,11 @@
             "policy": "Switch Transfer - General Information Standard Charge"
           }
         ],
-        "bfs_min_years": [
-          {
-            "value": 2,
-            "policy": "Income - BFS Stated (Sagen & CG Program)"
-          }
-        ],
         "min_beacon": [
+          {
+            "value": 650,
+            "policy": "Income - BFS Stated (Sagen & CG Program)"
+          },
           {
             "value": 650,
             "policy": "Income - Professionals"
@@ -7151,10 +7351,6 @@
             "policy": "Income - BFS Enhanced"
           },
           {
-            "value": 650,
-            "policy": "Income - BFS Stated (Sagen & CG Program)"
-          },
-          {
             "value": 600,
             "policy": "Second Homes / Family Plan"
           },
@@ -7185,7 +7381,7 @@
             "policy": "Income - BFS Enhanced"
           },
           {
-            "value": 80.0,
+            "value": 90.0,
             "policy": "Income - BFS Stated (Sagen & CG Program)"
           },
           {
@@ -7480,16 +7676,24 @@
             "policy": "Construction Financing"
           },
           {
-            "value": 65.0,
-            "policy": "Mobiles & Modulars"
-          },
-          {
-            "value": 80.0,
+            "value": 95.0,
             "policy": "Purchase Plus Improvement & Refinance Plus Improvement"
           },
           {
             "value": 75.0,
             "policy": "Raw Land"
+          },
+          {
+            "value": 80.0,
+            "policy": "Acreages & Rural - Maximum Lending Value"
+          },
+          {
+            "value": 75.0,
+            "policy": "Acreages & Rural - Maximum Property Size"
+          },
+          {
+            "value": 80.0,
+            "policy": "Acreages and Rural - General Information"
           },
           {
             "value": 60.0,
@@ -7536,6 +7740,10 @@
           {
             "value": 650,
             "policy": "Beacon/FICO Scores"
+          },
+          {
+            "value": 650,
+            "policy": "Credit History: Bruised credit, consumer proposals, bankruptcy"
           }
         ],
         "bfs_documents": [
@@ -7584,7 +7792,7 @@
         ],
         "max_acres": [
           {
-            "value": 160.0,
+            "value": 40.0,
             "policy": "Acreages & Rural - Maximum Lending Value"
           },
           {
@@ -7634,11 +7842,15 @@
       "criteria": {
         "max_ltv": [
           {
-            "value": 60.0,
+            "value": 80.0,
+            "policy": "Equity & Net Worth Lending"
+          },
+          {
+            "value": 80.0,
             "policy": "Income - BFS Confirmed"
           },
           {
-            "value": 90.0,
+            "value": 95.0,
             "policy": "Income - Professionals"
           },
           {
@@ -7670,6 +7882,10 @@
             "policy": "Switch Transfer - General Information Standard Charge"
           },
           {
+            "value": 80.0,
+            "policy": "Appraisals"
+          },
+          {
             "value": 95.0,
             "policy": "HELOC Products - General"
           },
@@ -7686,7 +7902,7 @@
             "policy": "Refinance & Renewal"
           },
           {
-            "value": 65.0,
+            "value": 80.0,
             "policy": "Rentals - Amortization, LTV, Debt Servicing & Gifted Down Payment"
           },
           {
@@ -7737,6 +7953,18 @@
           {
             "value": 621,
             "policy": "Rentals - General Information"
+          }
+        ],
+        "gds_max": [
+          {
+            "value": 39.0,
+            "policy": "Refinance & Renewal"
+          }
+        ],
+        "tds_max": [
+          {
+            "value": 44.0,
+            "policy": "Refinance & Renewal"
           }
         ]
       },
@@ -7932,7 +8160,7 @@
       "criteria": {
         "max_ltv": [
           {
-            "value": 90.0,
+            "value": 80.0,
             "policy": "Income - BFS Stated (Sagen & CG Program)"
           },
           {
@@ -7960,11 +8188,30 @@
             "policy": "Rentals - Income"
           }
         ],
+        "gds_max": [
+          {
+            "value": 39.0,
+            "policy": "Income - BFS Stated (Sagen & CG Program)"
+          }
+        ],
+        "tds_max": [
+          {
+            "value": 44.0,
+            "policy": "Income - BFS Stated (Sagen & CG Program)"
+          }
+        ],
         "bfs_documents": [
           {
             "value": [
+              "stated_income",
               "noa_t1"
             ],
+            "policy": "Income - BFS Stated (Sagen & CG Program)"
+          }
+        ],
+        "bfs_min_years": [
+          {
+            "value": 2,
             "policy": "Income - BFS Stated (Sagen & CG Program)"
           }
         ],
@@ -8026,12 +8273,16 @@
             "policy": "Equity & Net Worth Lending"
           },
           {
-            "value": 95.0,
+            "value": 80.0,
             "policy": "Income - BFS Confirmed"
           },
           {
-            "value": 90.0,
+            "value": 80.0,
             "policy": "Income - BFS Stated (Sagen & CG Program)"
+          },
+          {
+            "value": 80.0,
+            "policy": "Income - Professionals"
           },
           {
             "value": 95.0,
@@ -8075,6 +8326,10 @@
           },
           {
             "value": 65.0,
+            "policy": "Debt Servicing"
+          },
+          {
+            "value": 65.0,
             "policy": "HELOC Products - General"
           },
           {
@@ -8090,7 +8345,7 @@
             "policy": "Rentals - General Information"
           },
           {
-            "value": 75.0,
+            "value": 80.0,
             "policy": "Sliding Scale"
           },
           {
@@ -8108,12 +8363,12 @@
             "policy": "Equity & Net Worth Lending"
           },
           {
-            "value": 650,
+            "value": 600,
             "policy": "Income - BFS Confirmed"
           },
           {
-            "value": 650,
-            "policy": "Income - BFS Stated (Sagen & CG Program)"
+            "value": 680,
+            "policy": "Income - Professionals"
           },
           {
             "value": 600,
@@ -8126,6 +8381,10 @@
           {
             "value": 650,
             "policy": "Beacon/FICO Scores"
+          },
+          {
+            "value": 600,
+            "policy": "Debt Servicing"
           },
           {
             "value": 680,
@@ -8287,6 +8546,12 @@
               "financial_statements"
             ],
             "policy": "Income - BFS Confirmed"
+          },
+          {
+            "value": [
+              "stated_income"
+            ],
+            "policy": "Income - BFS Stated (Sagen & CG Program)"
           }
         ],
         "max_amortization_years": [
@@ -8615,19 +8880,35 @@
           },
           {
             "value": 680,
+            "policy": "Purchase Plus Improvement & Refinance Plus Improvement"
+          },
+          {
+            "value": 680,
             "policy": "Beacon/FICO Scores"
+          },
+          {
+            "value": 640,
+            "policy": "Income - Professionals"
           }
         ],
         "gds_max": [
           {
             "value": 39.0,
             "policy": "Equity & Net Worth Lending"
+          },
+          {
+            "value": 39.0,
+            "policy": "Income - Professionals"
           }
         ],
         "tds_max": [
           {
             "value": 44.0,
             "policy": "Equity & Net Worth Lending"
+          },
+          {
+            "value": 44.0,
+            "policy": "Income - Professionals"
           }
         ],
         "max_ltv": [
@@ -8959,10 +9240,53 @@
     "Alterna Alternative": {
       "lender_type": "Alternate (B-Lender)",
       "criteria": {
+        "min_beacon": [
+          {
+            "value": 600,
+            "policy": "Cottage & Recreational Properties"
+          },
+          {
+            "value": 600,
+            "policy": "Beacon/FICO Scores"
+          },
+          {
+            "value": 680,
+            "policy": "Debt Servicing"
+          },
+          {
+            "value": 680,
+            "policy": "Rentals - General Information"
+          },
+          {
+            "value": 680,
+            "policy": "Sliding Scale"
+          }
+        ],
+        "gds_max": [
+          {
+            "value": 39.0,
+            "policy": "Cottage & Recreational Properties"
+          },
+          {
+            "value": 39.0,
+            "policy": "Debt Servicing"
+          }
+        ],
+        "tds_max": [
+          {
+            "value": 44.0,
+            "policy": "Cottage & Recreational Properties"
+          },
+          {
+            "value": 44.0,
+            "policy": "Debt Servicing"
+          }
+        ],
         "bfs_documents": [
           {
             "value": [
-              "stated_income"
+              "stated_income",
+              "bank_statements"
             ],
             "policy": "Income - BFS (Other BFS Programs, Bank Statement etc)"
           },
@@ -8995,28 +9319,14 @@
             "policy": "Amortization"
           },
           {
-            "value": 70.0,
-            "policy": "Rentals - Amortization, LTV, Debt Servicing & Gifted Down Payment"
-          },
-          {
-            "value": 70.0,
-            "policy": "Rentals - General Information"
+            "value": 65.0,
+            "policy": "Sliding Scale"
           }
         ],
         "max_amortization_years": [
           {
             "value": 30,
             "policy": "Amortization"
-          }
-        ],
-        "min_beacon": [
-          {
-            "value": 600,
-            "policy": "Beacon/FICO Scores"
-          },
-          {
-            "value": 680,
-            "policy": "Rentals - General Information"
           }
         ],
         "rental_method": [
@@ -9093,19 +9403,35 @@
           },
           {
             "value": 680,
+            "policy": "Purchase Plus Improvement & Refinance Plus Improvement"
+          },
+          {
+            "value": 680,
             "policy": "Beacon/FICO Scores"
+          },
+          {
+            "value": 640,
+            "policy": "Income - Professionals"
           }
         ],
         "gds_max": [
           {
             "value": 39.0,
             "policy": "Equity & Net Worth Lending"
+          },
+          {
+            "value": 39.0,
+            "policy": "Income - Professionals"
           }
         ],
         "tds_max": [
           {
             "value": 44.0,
             "policy": "Equity & Net Worth Lending"
+          },
+          {
+            "value": 44.0,
+            "policy": "Income - Professionals"
           }
         ],
         "max_ltv": [

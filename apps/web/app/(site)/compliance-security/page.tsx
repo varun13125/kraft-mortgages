@@ -521,8 +521,10 @@ export default function ComplianceSecurityPage() {
                 </div>
                 <div className="flex flex-col items-center gap-2 text-gray-300">
                   <MapPin className="w-5 h-5 text-gold-400" />
-                  <span className="text-sm text-center">Suite 202 - 12725 80 Avenue</span>
-                  <span className="text-xs text-gray-400">Surrey, BC V3W 3A6</span>
+                  <span className="text-sm text-center">{BUSINESS.address.streetAddress}</span>
+                  <span className="text-xs text-gray-400">
+                    {BUSINESS.address.addressLocality}, {BUSINESS.address.addressRegion} {BUSINESS.address.postalCode}
+                  </span>
                 </div>
                 <div className="flex flex-col items-center gap-2 text-gray-300">
                   <Phone className="w-5 h-5 text-gold-400" />
